@@ -69,6 +69,14 @@ def audit(text):
             problems.append(f"missing beat: {name}")
     if text.count(".") != 2:
         problems.append("review plus coda: exactly two sentences")
+    # Second pass: the arithmetic of the joke must close. Three
+    # subscriptions, advice to cancel two, renewing all three:
+    # if any number drifts, the turn stops being arithmetic.
+    for number in ("three", "two", "all three"):
+        if number not in text:
+            problems.append(f"subscription arithmetic broken: {number}")
+    if text.count("★") != 2 or text.count("☆") != 3:
+        problems.append("rating must stay two stars of five")
     return problems
 
 
